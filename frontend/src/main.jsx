@@ -357,33 +357,13 @@ function App() {
             </div>
           )}
 
-          {page === 'My profile' && (
+          {page === 'My profile' && user.role === 'candidate' && (
+            <InclusiveProfile user={user} onSaved={(updated) => { setUser(updated); notify('Inclusive profile saved'); }} />
+          )}
+          {page === 'My profile' && user.role !== 'candidate' && (
             <section className="panel profile-panel">
-              <div className="panel-title">
-                <div>
-                  <span className="eyebrow">CANDIDATE PROFILE</span>
-                  <h2>Professional snapshot</h2>
-                </div>
-                <div className="round-icon blue"><Users /></div>
-              </div>
-              <div className="profile-fields">
-                <label>Full name
-                  <input value={profile.name ?? user.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} />
-                </label>
-                <label>Education
-                  <input value={profile.education ?? user.education} onChange={(e) => setProfile({ ...profile, education: e.target.value })} placeholder="e.g. BBA, B.Tech" />
-                </label>
-                <label>Preferred location
-                  <input value={profile.location ?? user.location} onChange={(e) => setProfile({ ...profile, location: e.target.value })} placeholder="e.g. Bengaluru" />
-                </label>
-                <label>Skills <small>Comma separated</small>
-                  <textarea value={profile.skills ?? (user.skills || []).join(', ')} onChange={(e) => setProfile({ ...profile, skills: e.target.value })} placeholder="Excel, communication, JavaScript" />
-                </label>
-                <label>Career interests <small>Comma separated</small>
-                  <textarea value={profile.interests ?? (user.interests || []).join(', ')} onChange={(e) => setProfile({ ...profile, interests: e.target.value })} placeholder="Customer support, administration, technology" />
-                </label>
-              </div>
-              <button className="primary-btn" onClick={updateProfile}>Save profile <Check size={16} /></button>
+              <h2>Employer profile</h2>
+              <p>Employer profile editing is not part of this candidate-focused demo.</p>
             </section>
           )}
         </div>
@@ -397,8 +377,8 @@ function App() {
   );
 }
 
-function AuthScreen({ form, setForm, auth, onBack }) {
-  const [mode, setMode] = useState('login');
+function AuthScreen({ form, setForm, auth, onBack, initialMode = 'login' }) {
+  const [mode, setMode] = useState(initialMode);
   return (
     <div className="auth-page">
       <div className="auth-left">
