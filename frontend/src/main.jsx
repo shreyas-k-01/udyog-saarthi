@@ -15,6 +15,7 @@ import {
 import { api } from './lib/api';
 import ResumeAnalyzer from './components/ResumeAnalyzer';
 import PublicLanding from './PublicLanding';
+import InclusiveProfile from './InclusiveProfile';
 import './styles.css';
 
 const initials = (n) =>
@@ -32,6 +33,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState('');
   const [showAuth, setShowAuth] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
   const [form, setForm] = useState({
     name: '', email: '', password: '', role: 'candidate',
     skills: 'Excel, Communication', location: 'Bengaluru', education: 'Graduate'
@@ -170,7 +172,7 @@ function App() {
 
   if (!user) return showAuth ? (
     <>
-      <AuthScreen form={form} setForm={setForm} auth={auth} onBack={() => setShowAuth(false)} />
+      <AuthScreen form={form} setForm={setForm} auth={auth} initialMode={authMode} onBack={() => setShowAuth(false)} />
       <AccessibilityWidget />
     </>
   ) : <PublicLanding onSignIn={() => setShowAuth(true)} onRegister={() => setShowAuth(true)} />;
