@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { api } from './lib/api';
 import ResumeAnalyzer from './components/ResumeAnalyzer';
+import PublicLanding from './PublicLanding';
 import './styles.css';
 
 const initials = (n) =>
@@ -30,6 +31,7 @@ function App() {
   const [analytics, setAnalytics] = useState({});
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState('');
+  const [showAuth, setShowAuth] = useState(false);
   const [form, setForm] = useState({
     name: '', email: '', password: '', role: 'candidate',
     skills: 'Excel, Communication', location: 'Bengaluru', education: 'Graduate'
@@ -166,13 +168,12 @@ function App() {
         ]]
       ];
 
-  // ✅ EDIT B: AccessibilityWidget added to the login screen
-  if (!user) return (
+  if (!user) return showAuth ? (
     <>
-      <AuthScreen form={form} setForm={setForm} auth={auth} modal={modal} setModal={setModal} />
+      <AuthScreen form={form} setForm={setForm} auth={auth} onBack={() => setShowAuth(false)} />
       <AccessibilityWidget />
     </>
-  );
+  ) : <PublicLanding onSignIn={() => setShowAuth(true)} onRegister={() => setShowAuth(true)} />;
 
   return (
     <div className="app-shell">
@@ -394,7 +395,7 @@ function App() {
   );
 }
 
-function AuthScreen({ form, setForm, auth }) {
+function AuthScreen({ form, setForm, auth, onBack }) {
   const [mode, setMode] = useState('login');
   return (
     <div className="auth-page">
@@ -417,6 +418,7 @@ function AuthScreen({ form, setForm, auth }) {
       </div>
       <div className="auth-right">
         <div className="auth-form-wrap">
+          {onBack && <button type="button" className="secondary-btn" onClick={onBack}>← Back to home</button>}
           <div className="eyebrow">YOUR CAREER WORKSPACE</div>
           <h2>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
           <p className="muted">{mode === 'login' ? 'Sign in to continue your journey.' : 'Start building your next opportunity.'}</p>
