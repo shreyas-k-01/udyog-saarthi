@@ -175,7 +175,7 @@ function App() {
       <AuthScreen form={form} setForm={setForm} auth={auth} initialMode={authMode} onBack={() => setShowAuth(false)} />
       <AccessibilityWidget />
     </>
-  ) : <PublicLanding onSignIn={() => setShowAuth(true)} onRegister={() => setShowAuth(true)} />;
+  ) : <PublicLanding onSignIn={() => { setAuthMode("login"); setShowAuth(true); }} onRegister={() => { setAuthMode("register"); setShowAuth(true); }} />;
 
   return (
     <div className="app-shell">
