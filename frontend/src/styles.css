@@ -30,3 +30,8 @@
 .profile-save-row [role=status]{font-size:12px;color:#327b5d}
 .profile-save-row .primary-btn{min-height:44px;font-size:12px}
 @media(max-width:650px){.inclusive-fields{grid-template-columns:1fr}.inclusive-fields .wide,.udid-status{grid-column:1}.inclusive-profile-head h2{font-size:20px}.profile-save-row{align-items:stretch;flex-direction:column}.profile-save-row .primary-btn{width:100%}}
+
+.profile-eligibility{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;padding:15px;border-radius:10px;border:1px solid #dce8e2;background:#f1faf5;color:#236b4b}
+.profile-eligibility.below{border-color:#f0dfc2;background:#fff8ec;color:#8b5b19}
+.profile-eligibility b{font-size:13px}
+.profile-eligibility span{font-size:11px;line-height:1.6;color:inherit}
