@@ -16,6 +16,8 @@ import { api } from './lib/api';
 import ResumeAnalyzer from './components/ResumeAnalyzer';
 import PublicLanding from './PublicLanding';
 import InclusiveProfile from './InclusiveProfile';
+import JobDiscovery from './JobDiscovery';
+import CommunityAccess from './CommunityAccess';
 import './styles.css';
 
 const initials = (n) =>
@@ -158,7 +160,8 @@ function App() {
           ['Find opportunities', BriefcaseBusiness],
           ['My applications', FileText],
           ['Career intelligence', BrainCircuit],
-          ['Resume Analyzer', FileText]
+          ['Resume Analyzer', FileText],
+          ['Workplace access', ShieldCheck]
         ]],
         ['Account', [['My profile', Users]]]
       ]
@@ -166,7 +169,8 @@ function App() {
         ['Workspace', [
           ['Overview', LayoutDashboard],
           ['Applications', FileText],
-          ['Job listings', BriefcaseBusiness]
+          ['Job listings', BriefcaseBusiness],
+          ['Workplace access', ShieldCheck]
         ]]
       ];
 
@@ -278,34 +282,9 @@ function App() {
           )}
 
           {(page === 'Find opportunities' || page === 'Job listings') && (
-            <>
-              <div className="toolbar">
-                <div className="searchbox">
-                  <Search size={17} />
-                  <input
-                    placeholder="Search job title, skill or company"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </div>
-                <button className="secondary-btn" onClick={load}>
-                  <Filter size={16} /> Refresh listings
-                </button>
-              </div>
-              <div className="source-line">
-                <span className="live-pulse"></span> Listings include live external feeds when available
-                <span className="dot-sep">·</span> Demo listings are clearly labelled
-              </div>
-              <div className="jobs-grid">
-                {jobs
-                  .filter((j) => `${j.title} ${j.company} ${j.description}`.toLowerCase().includes(search.toLowerCase()))
-                  .map((job) => (
-                    <JobCard key={job.id} job={job} apply={apply} candidate={user.role === 'candidate'} onGuide={careerHelp} />
-                  ))}
-              </div>
-              {!jobs.length && <Empty title="No listings loaded yet" text="Refresh the listings or check the backend connection." />}
-            </>
+            <JobDiscovery jobs={jobs} candidate={user.role === 'candidate'} apply={apply} onGuide={careerHelp} />
           )}
+          {page === 'Workplace access' && <CommunityAccess notify={notify} />}
 
           {page === 'My applications' && <ApplicationList apps={apps} />}
           {page === 'Resume Analyzer' && user.role === 'candidate' && <ResumeAnalyzer notify={notify} />}
