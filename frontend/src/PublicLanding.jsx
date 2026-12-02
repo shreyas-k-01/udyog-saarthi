@@ -10,16 +10,16 @@ const words = {
 };
 
 export default function PublicLanding({ onSignIn, onRegister }) {
- const [lang,setLang]=useState('en'),[font,setFont]=useState(1),[contrast,setContrast]=useState(false),[reduce,setReduce]=useState(false);
+ const [lang,setLang]=useState('en'),[font,setFont]=useState(1),[contrast,setContrast]=useState(false),[dark,setDark]=useState(false),[reduce,setReduce]=useState(false);
  const [percent,setPercent]=useState('40'),[category,setCategory]=useState(categories[0]),[state,setState]=useState('Karnataka'),[show,setShow]=useState(false);
  const t=words[lang];
  useEffect(()=>{document.documentElement.lang=lang==='hi'?'hi':lang==='kn'?'kn':'en';document.documentElement.dataset.a11yText=String(font);document.body.classList.toggle('a11y-high-contrast',contrast);document.documentElement.classList.toggle('reduce-motion',reduce);return()=>{document.body.classList.remove('a11y-high-contrast');document.documentElement.classList.remove('reduce-motion');};},[lang,font,contrast,reduce]);
  const eligible=useMemo(()=>{const n=Number(percent);return Number.isFinite(n)&&n>=40&&n<=100;},[percent]);
- return <div className="public-site">
+ return <div className={`public-site ${dark ? "a11y-public-dark" : ""}`}>
   <a className="public-skip" href="#public-main">Skip to main content</a>
   <div className="public-access-bar"><b>Accessibility</b><div className="public-access-controls">
    <button onClick={()=>setFont(v=>Math.max(0,v-1))} aria-label="Decrease text size">A−</button><button onClick={()=>setFont(1)}>A</button><button onClick={()=>setFont(v=>Math.min(2,v+1))} aria-label="Increase text size">A+</button>
-   <button aria-pressed={contrast} onClick={()=>setContrast(v=>!v)}>High contrast</button><button aria-pressed={reduce} onClick={()=>setReduce(v=>!v)}>Reduce motion</button>
+   <button aria-pressed={contrast} onClick={()=>setContrast(v=>!v)}>High contrast</button><button aria-pressed={dark} onClick={()=>setDark(v=>!v)}>Dark mode</button><button aria-pressed={reduce} onClick={()=>setReduce(v=>!v)}>Reduce motion</button>
    <label>Language <select value={lang} onChange={e=>setLang(e.target.value)}><option value="en">English</option><option value="hi">हिंदी</option><option value="kn">ಕನ್ನಡ</option></select></label>
   </div></div>
   <header className="public-nav"><a className="public-brand" href="#top">✦ udyog<span>.</span><small>SAARTHI</small></a><nav><a href="#how">How it works</a><a href="#eligibility">{t[6]}</a><button onClick={onSignIn}>{t[4]}</button><button className="public-register" onClick={onRegister}>{t[5]}</button></nav></header>
