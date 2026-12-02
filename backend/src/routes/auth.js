@@ -43,7 +43,7 @@ router.post('/login', async (req, res) => {
 
 router.get('/me', protect, (req, res) => res.json({ user: safe(req.user) }));
 router.put('/me', protect, async (req, res) => {
-  const allowed = ['name', 'skills', 'education', 'experience', 'interests', 'location', 'accommodations'];
+  const allowed = ['name', 'skills', 'education', 'experience', 'interests', 'location', 'accommodations', 'disabilityType', 'disabilityPercentage', 'disabilityState', 'udidReference'];
   const patch = Object.fromEntries(allowed.filter(k => req.body[k] !== undefined).map(k => [k, req.body[k]]));
   let u;
   if (globalThis.mongoReady) u = await User.findByIdAndUpdate(req.user._id, patch, { new: true }).select('-passwordHash');
@@ -52,6 +52,6 @@ router.put('/me', protect, async (req, res) => {
 });
 
 function safe(u) {
-  return { id: String(u.id || u._id), name: u.name, email: u.email, role: u.role, skills: u.skills || [], education: u.education || '', experience: u.experience || '', interests: u.interests || [], location: u.location || '', accommodations: u.accommodations || [] };
+  return { id: String(u.id || u._id), name: u.name, email: u.email, role: u.role, skills: u.skills || [], education: u.education || '', experience: u.experience || '', interests: u.interests || [], location: u.location || '', accommodations: u.accommodations || [], disabilityType: u.disabilityType || '', disabilityPercentage: u.disabilityPercentage ?? null, disabilityState: u.disabilityState || '', udidReference: u.udidReference || '', udidStatus: u.udidStatus || 'not_submitted' };
 }
 export default router;

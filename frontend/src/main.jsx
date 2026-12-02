@@ -14,6 +14,10 @@ import {
 } from 'lucide-react';
 import { api } from './lib/api';
 import ResumeAnalyzer from './components/ResumeAnalyzer';
+import PublicLanding from './PublicLanding';
+import InclusiveProfile from './InclusiveProfile';
+import JobDiscovery from './JobDiscovery';
+import CommunityAccess from './CommunityAccess';
 import './styles.css';
 
 const initials = (n) =>
@@ -30,6 +34,8 @@ function App() {
   const [analytics, setAnalytics] = useState({});
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState('');
+  const [showAuth, setShowAuth] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
   const [form, setForm] = useState({
     name: '', email: '', password: '', role: 'candidate',
     skills: 'Excel, Communication', location: 'Bengaluru', education: 'Graduate'
@@ -154,7 +160,8 @@ function App() {
           ['Find opportunities', BriefcaseBusiness],
           ['My applications', FileText],
           ['Career intelligence', BrainCircuit],
-          ['Resume Analyzer', FileText]
+          ['Resume Analyzer', FileText],
+          ['Workplace access', ShieldCheck]
         ]],
         ['Account', [['My profile', Users]]]
       ]
@@ -162,17 +169,17 @@ function App() {
         ['Workspace', [
           ['Overview', LayoutDashboard],
           ['Applications', FileText],
-          ['Job listings', BriefcaseBusiness]
+          ['Job listings', BriefcaseBusiness],
+          ['Workplace access', ShieldCheck]
         ]]
       ];
 
-  // ✅ EDIT B: AccessibilityWidget added to the login screen
-  if (!user) return (
+  if (!user) return showAuth ? (
     <>
-      <AuthScreen form={form} setForm={setForm} auth={auth} modal={modal} setModal={setModal} />
+      <AuthScreen form={form} setForm={setForm} auth={auth} initialMode={authMode} onBack={() => setShowAuth(false)} />
       <AccessibilityWidget />
     </>
-  );
+  ) : <PublicLanding onSignIn={() => { setAuthMode("login"); setShowAuth(true); }} onRegister={() => { setAuthMode("register"); setShowAuth(true); }} />;
 
   return (
     <div className="app-shell">
@@ -275,34 +282,9 @@ function App() {
           )}
 
           {(page === 'Find opportunities' || page === 'Job listings') && (
-            <>
-              <div className="toolbar">
-                <div className="searchbox">
-                  <Search size={17} />
-                  <input
-                    placeholder="Search job title, skill or company"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </div>
-                <button className="secondary-btn" onClick={load}>
-                  <Filter size={16} /> Refresh listings
-                </button>
-              </div>
-              <div className="source-line">
-                <span className="live-pulse"></span> Listings include live external feeds when available
-                <span className="dot-sep">·</span> Demo listings are clearly labelled
-              </div>
-              <div className="jobs-grid">
-                {jobs
-                  .filter((j) => `${j.title} ${j.company} ${j.description}`.toLowerCase().includes(search.toLowerCase()))
-                  .map((job) => (
-                    <JobCard key={job.id} job={job} apply={apply} candidate={user.role === 'candidate'} onGuide={careerHelp} />
-                  ))}
-              </div>
-              {!jobs.length && <Empty title="No listings loaded yet" text="Refresh the listings or check the backend connection." />}
-            </>
+            <JobDiscovery jobs={jobs} candidate={user.role === 'candidate'} apply={apply} onGuide={careerHelp} />
           )}
+          {page === 'Workplace access' && <CommunityAccess notify={notify} user={user} />}
 
           {page === 'My applications' && <ApplicationList apps={apps} />}
           {page === 'Resume Analyzer' && user.role === 'candidate' && <ResumeAnalyzer notify={notify} />}
@@ -354,33 +336,13 @@ function App() {
             </div>
           )}
 
-          {page === 'My profile' && (
+          {page === 'My profile' && user.role === 'candidate' && (
+            <InclusiveProfile user={user} onSaved={(updated) => { setUser(updated); notify('Inclusive profile saved'); }} />
+          )}
+          {page === 'My profile' && user.role !== 'candidate' && (
             <section className="panel profile-panel">
-              <div className="panel-title">
-                <div>
-                  <span className="eyebrow">CANDIDATE PROFILE</span>
-                  <h2>Professional snapshot</h2>
-                </div>
-                <div className="round-icon blue"><Users /></div>
-              </div>
-              <div className="profile-fields">
-                <label>Full name
-                  <input value={profile.name ?? user.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} />
-                </label>
-                <label>Education
-                  <input value={profile.education ?? user.education} onChange={(e) => setProfile({ ...profile, education: e.target.value })} placeholder="e.g. BBA, B.Tech" />
-                </label>
-                <label>Preferred location
-                  <input value={profile.location ?? user.location} onChange={(e) => setProfile({ ...profile, location: e.target.value })} placeholder="e.g. Bengaluru" />
-                </label>
-                <label>Skills <small>Comma separated</small>
-                  <textarea value={profile.skills ?? (user.skills || []).join(', ')} onChange={(e) => setProfile({ ...profile, skills: e.target.value })} placeholder="Excel, communication, JavaScript" />
-                </label>
-                <label>Career interests <small>Comma separated</small>
-                  <textarea value={profile.interests ?? (user.interests || []).join(', ')} onChange={(e) => setProfile({ ...profile, interests: e.target.value })} placeholder="Customer support, administration, technology" />
-                </label>
-              </div>
-              <button className="primary-btn" onClick={updateProfile}>Save profile <Check size={16} /></button>
+              <h2>Employer profile</h2>
+              <p>Employer profile editing is not part of this candidate-focused demo.</p>
             </section>
           )}
         </div>
@@ -394,8 +356,8 @@ function App() {
   );
 }
 
-function AuthScreen({ form, setForm, auth }) {
-  const [mode, setMode] = useState('login');
+function AuthScreen({ form, setForm, auth, onBack, initialMode = 'login' }) {
+  const [mode, setMode] = useState(initialMode);
   return (
     <div className="auth-page">
       <div className="auth-left">
@@ -417,6 +379,7 @@ function AuthScreen({ form, setForm, auth }) {
       </div>
       <div className="auth-right">
         <div className="auth-form-wrap">
+          {onBack && <button type="button" className="secondary-btn" onClick={onBack}>← Back to home</button>}
           <div className="eyebrow">YOUR CAREER WORKSPACE</div>
           <h2>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
           <p className="muted">{mode === 'login' ? 'Sign in to continue your journey.' : 'Start building your next opportunity.'}</p>
