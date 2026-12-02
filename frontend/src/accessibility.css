@@ -400,3 +400,27 @@ body.a11y-high-contrast :focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Accessible theme tokens and comprehensive contrast fixes */
+body.a11y-dark { color-scheme: dark; background:#0b1220!important; color:#f3f4f6!important; }
+body.a11y-dark :is(.sidebar,.main,.content,.topbar,.panel,.job-card,.stat-card,.empty,.profile-panel,.auth-right,.ca-panel,.ca-score,.inclusive-profile,.profile-section,.guidance-result,.table-panel) { background:#111c2e!important; color:#f3f4f6!important; border-color:#34445d!important; }
+body.a11y-dark :is(h1,h2,h3,h4,h5,p,span,b,strong,label,small,td,th,li,.muted,.eyebrow,.crumb,.stat-value,.stat-label,.stat-detail,.job-desc,.ca-heading h3,.ca-heading p,.ca-score h4,.ca-score p,.ca-criterion,.ca-form label,.ca-empty,.ca-message,.ca-disclaimer,.section-help,.inclusive-profile-head p,.profile-section p) { color:#e5edf8!important; }
+body.a11y-dark :is(input,textarea,select) { background:#0b1424!important;color:#fff!important;border:1px solid #60718b!important; }
+body.a11y-dark :is(input,textarea,select)::placeholder { color:#aab8cc!important; opacity:1; }
+body.a11y-dark :is(.secondary-btn,.status-select,.accessibility-close,.accessibility-controls button,.accessibility-reset) { background:#26364e!important;color:#fff!important;border-color:#60718b!important; }
+body.a11y-dark :is(.ca-empty,.guidance-result,.profile-eligibility,.udid-status) { background:#1b2b42!important;color:#f3f4f6!important;border-color:#465b78!important; }
+body.a11y-dark .accessibility-panel { background:#111c2e!important;color:#fff!important;border-color:#60718b!important; }
+body.a11y-dark .accessibility-panel * { color:#f3f4f6!important; }
+body.a11y-dark .accessibility-setting { border-color:#34445d!important; }
+body.a11y-dark .accessibility-message { background:#183653!important;color:#e5f2ff!important; }
+body.a11y-high-contrast { color-scheme:dark; background:#000!important;color:#fff!important; }
+body.a11y-high-contrast :is(.sidebar,.main,.content,.topbar,.panel,.job-card,.stat-card,.empty,.auth-left,.auth-right,.ca-panel,.ca-score,.inclusive-profile,.profile-section,.guidance-result,.table-panel,.accessibility-panel) { background:#000!important;color:#fff!important;border:2px solid #fff!important; }
+body.a11y-high-contrast :is(h1,h2,h3,h4,h5,p,span,b,strong,label,small,td,th,li,a,.muted,.eyebrow,.crumb,.stat-value,.stat-label,.stat-detail,.job-desc,.ca-heading h3,.ca-heading p,.ca-score h4,.ca-score p,.ca-criterion,.ca-form label,.ca-empty,.ca-message,.ca-disclaimer,.section-help,.inclusive-profile-head p,.profile-section p,.accessibility-panel *) { color:#fff!important; opacity:1!important; }
+body.a11y-high-contrast :is(input,textarea,select) { background:#000!important;color:#fff!important;border:2px solid #fff!important; }
+body.a11y-high-contrast :is(input,textarea,select)::placeholder { color:#ddd!important;opacity:1!important; }
+body.a11y-high-contrast :is(button,.primary-btn,.secondary-btn,.status-select,.accessibility-switch,.accessibility-action,.accessibility-reset) { background:#000!important;color:#ffeb3b!important;border:2px solid #ffeb3b!important;box-shadow:none!important; }
+body.a11y-high-contrast :is(.ca-empty,.guidance-result,.profile-eligibility,.udid-status,.accessibility-message) { background:#000!important;color:#fff!important;border:2px solid #fff!important; }
+body.a11y-high-contrast :is(a,.text-btn,.external-link) { color:#7df9ff!important;text-decoration:underline!important; }
+body.a11y-high-contrast :focus-visible { outline:3px solid #ffeb3b!important;outline-offset:4px!important; }
+body.a11y-high-contrast .accessibility-panel * { color:#fff!important; }
