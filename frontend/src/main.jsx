@@ -18,6 +18,7 @@ import PublicLanding from './PublicLanding';
 import InclusiveProfile from './InclusiveProfile';
 import JobDiscovery from './JobDiscovery';
 import CommunityAccess from './CommunityAccess';
+import CareerIntelligence from './CareerIntelligence';
 import './styles.css';
 
 const initials = (n) =>
@@ -291,51 +292,7 @@ function App() {
           {page === 'Resume Analyzer' && user.role === 'candidate' && <ResumeAnalyzer notify={notify} />}
           {page === 'Applications' && <EmployerApplications load={load} updateStatus={updateStatus} />}
 
-          {page === 'Career intelligence' && (
-            <div className="two-col">
-              <section className="panel">
-                <div className="panel-title">
-                  <div>
-                    <span className="eyebrow">AI CAREER COACH</span>
-                    <h2>Build your next move</h2>
-                  </div>
-                  <div className="round-icon violet"><BrainCircuit /></div>
-                </div>
-                <p className="muted">
-                  Choose a role from your opportunities to get a skill-gap summary and a practical learning plan.
-                  Add skills to your profile for more relevant guidance.
-                </p>
-                <div className="guidance-result">
-                  {guidance || 'Your personalized career guidance will appear here.'}
-                </div>
-                <button
-                  className="primary-btn"
-                  disabled={aiBusy || !jobs.length}
-                  onClick={() => careerHelp(jobs[0])}
-                >
-                  {aiBusy ? 'Generating…' : <><Sparkles size={16} /> Generate guidance for {jobs[0]?.title || 'a role'}</>}
-                </button>
-              </section>
-              <section className="panel">
-                <div className="panel-title">
-                  <div>
-                    <span className="eyebrow">PROFILE SIGNALS</span>
-                    <h2>Your skills</h2>
-                  </div>
-                  <Target className="muted-icon" />
-                </div>
-                <div className="skill-cloud">
-                  {(user.skills || []).map((s) => <span className="skill-chip" key={s}>{s}</span>)}
-                </div>
-                <p className="muted small-copy">
-                  Your skills are used to explain job matches. They are not used to make automated hiring decisions.
-                </p>
-                <button className="secondary-btn" onClick={() => setPage('My profile')}>
-                  Update profile <ChevronRight size={15} />
-                </button>
-              </section>
-            </div>
-          )}
+          {page === 'Career intelligence' && user.role === 'candidate' && <CareerIntelligence onEditProfile={() => setPage('My profile')} />}
 
           {page === 'My profile' && user.role === 'candidate' && (
             <InclusiveProfile user={user} onSaved={(updated) => { setUser(updated); notify('Inclusive profile saved'); }} />
