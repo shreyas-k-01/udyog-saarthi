@@ -52,6 +52,6 @@ router.put('/me', protect, async (req, res) => {
 });
 
 function safe(u) {
-  return { id: String(u.id || u._id), name: u.name, email: u.email, role: u.role, skills: u.skills || [], education: u.education || '', experience: u.experience || '', interests: u.interests || [], location: u.location || '', accommodations: u.accommodations || [], disabilityType: u.disabilityType || '', disabilityPercentage: u.disabilityPercentage ?? null, disabilityState: u.disabilityState || '', udidReference: u.udidReference || '' };
+  return { id: String(u.id || u._id), name: u.name, email: u.email, role: u.role, skills: u.skills || [], education: u.education || '', experience: u.experience || '', interests: u.interests || [], location: u.location || '', accommodations: u.accommodations || [], disabilityType: u.disabilityType || '', disabilityPercentage: u.disabilityPercentage ?? null, disabilityState: u.disabilityState || '', udidReference: u.udidReference || '', udidStatus: u.udidStatus || 'not_submitted' };
 }
 export default router;
