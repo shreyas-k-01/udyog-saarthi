@@ -37,7 +37,7 @@ function App() {
   const [showAuth, setShowAuth] = useState(false);
   const [authMode, setAuthMode] = useState('login');
   const [form, setForm] = useState({
-    name: '', email: '', password: '', role: 'candidate',
+    name: '', email: '', password: '', role: 'candidate', company: '',
     skills: 'Excel, Communication', location: 'Bengaluru', education: 'Graduate'
   });
   const [profile, setProfile] = useState({ skills: '', interests: '', location: '', education: '' });
@@ -153,7 +153,7 @@ function App() {
     }
   }
 
-  const nav = user?.role === 'candidate'
+  const nav = user?.role === 'admin' ? [['Administration', [['UDID verification', ShieldCheck]]]] : user?.role === 'candidate'
     ? [
         ['Workspace', [
           ['Overview', LayoutDashboard],
@@ -285,6 +285,7 @@ function App() {
             <JobDiscovery jobs={jobs} candidate={user.role === 'candidate'} apply={apply} onGuide={careerHelp} />
           )}
           {page === 'Workplace access' && <CommunityAccess notify={notify} user={user} />}
+          {page === 'UDID verification' && user.role === 'admin' && <AdminVerification />}
 
           {page === 'My applications' && <ApplicationList apps={apps} />}
           {page === 'Resume Analyzer' && user.role === 'candidate' && <ResumeAnalyzer notify={notify} />}
@@ -356,6 +357,14 @@ function App() {
   );
 }
 
+function AdminVerification() {
+ const [requests,setRequests]=useState([]),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ async function load(){try{const d=await api('/community/verification-requests');setRequests(d.requests||[]);}catch(e){setMessage(e.message);}}
+ useEffect(()=>{load();},[]);
+ async function decide(id,status){setBusy(true);setMessage('');try{await api('/community/verification/'+id,{method:'PATCH',body:JSON.stringify({status})});setMessage('Request marked '+status+'.');await load();}catch(e){setMessage(e.message);}finally{setBusy(false);}}
+ return <section className="panel"><div className="panel-title"><div><span className="eyebrow">ADMIN REVIEW</span><h2>UDID verification requests</h2></div><button className="secondary-btn" onClick={load}>Refresh</button></div><p className="muted">Demo review queue. Confirm supporting documents outside this app before approving. No UDID document is stored here.</p>{message&&<p role="status">{message}</p>}{requests.length?requests.map(r=><article className="ca-score" key={r.id}><h3>{r.name}</h3><p>{r.email} · {r.disabilityType||'Not provided'} · {r.disabilityPercentage??'—'}%</p><p>State: {r.disabilityState||'—'} · Reference: {r.udidReference}</p><div className="job-actions"><button className="primary-btn" disabled={busy} onClick={()=>decide(r.id,'verified')}>Approve demo verification</button><button className="secondary-btn" disabled={busy} onClick={()=>decide(r.id,'rejected')}>Reject</button></div></article>):<div className="empty"><b>No pending requests</b><p>Candidate requests will appear here.</p></div>}</section>;
+}
+
 function AuthScreen({ form, setForm, auth, onBack, initialMode = 'login' }) {
   const [mode, setMode] = useState(initialMode);
   return (
@@ -402,6 +411,7 @@ function AuthScreen({ form, setForm, auth, onBack, initialMode = 'login' }) {
                   <option value="employer">Employer</option>
                 </select>
               </label>
+              {form.role === 'employer' && <label>Company / organisation<input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder="Organisation name" /></label>}
               <label>Skills <small>Comma separated</small>
                 <input value={form.skills} onChange={(e) => setForm({ ...form, skills: e.target.value })} />
               </label>
