@@ -7,14 +7,14 @@ const states = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisga
 
 export default function InclusiveProfile({ user, onSaved }) {
   const [form, setForm] = useState({
-    name: user.name || '', education: user.education || '', location: user.location || '',
+    name: user.name || '', education: user.education || '', experience: user.experience || '', location: user.location || '',
     skills: (user.skills || []).join(', '), interests: (user.interests || []).join(', '),
     disabilityType: user.disabilityType || '', disabilityPercentage: user.disabilityPercentage ?? '',
     disabilityState: user.disabilityState || 'Karnataka',
     accommodations: (user.accommodations || []).join(', '), udidReference: user.udidReference || ''
   });
   const [saving,setSaving]=useState(false),[message,setMessage]=useState(''),[fileName,setFileName]=useState(''),[verificationBusy,setVerificationBusy]=useState(false);
-  useEffect(()=>{setForm(f=>({...f,name:user.name||'',education:user.education||'',location:user.location||'',skills:(user.skills||[]).join(', '),interests:(user.interests||[]).join(', '),disabilityType:user.disabilityType||'',disabilityPercentage:user.disabilityPercentage??'',disabilityState:user.disabilityState||'Karnataka',accommodations:(user.accommodations||[]).join(', '),udidReference:user.udidReference||''}));},[user]);
+  useEffect(()=>{setForm(f=>({...f,name:user.name||'',education:user.education||'',experience:user.experience||'',location:user.location||'',skills:(user.skills||[]).join(', '),interests:(user.interests||[]).join(', '),disabilityType:user.disabilityType||'',disabilityPercentage:user.disabilityPercentage??'',disabilityState:user.disabilityState||'Karnataka',accommodations:(user.accommodations||[]).join(', '),udidReference:user.udidReference||''}));},[user]);
   const set=(key,value)=>setForm(old=>({...old,[key]:value}));
   async function requestVerification(){setVerificationBusy(true);setMessage('');try{const d=await api('/community/verification-request',{method:'POST',body:JSON.stringify({udidReference:form.udidReference})});const updated={...user,udidStatus:d.udidStatus};localStorage.setItem('us_user',JSON.stringify(updated));onSaved?.(updated);setMessage(d.message);}catch(err){setMessage(err.message||'Could not request verification.');}finally{setVerificationBusy(false);}}
   async function save(e){e.preventDefault();setSaving(true);setMessage('');try{
@@ -28,6 +28,7 @@ export default function InclusiveProfile({ user, onSaved }) {
     <section className="profile-section"><h3>Personal and career details</h3><div className="inclusive-fields">
       <label>Full name<input value={form.name} onChange={e=>set('name',e.target.value)} required /></label>
       <label>Education<input value={form.education} onChange={e=>set('education',e.target.value)} placeholder="Your education" /></label>
+      <label>Experience / practical work <small>Internships, volunteering, freelance or relevant experience</small><textarea value={form.experience} onChange={e=>set('experience',e.target.value)} placeholder="Fresher, internship experience, volunteering, responsibilities or practical work" /></label>
       <label>Preferred work location<input value={form.location} onChange={e=>set('location',e.target.value)} placeholder="City or remote" /></label>
       <label>State / Union Territory<select value={form.disabilityState} onChange={e=>set('disabilityState',e.target.value)}>{states.map(s=><option key={s}>{s}</option>)}</select></label>
       <label className="wide">Skills <small>Separate with commas</small><textarea value={form.skills} onChange={e=>set('skills',e.target.value)} placeholder="Excel, customer support, Java" /></label>
