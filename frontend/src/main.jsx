@@ -284,7 +284,7 @@ function App() {
           {(page === 'Find opportunities' || page === 'Job listings') && (
             <JobDiscovery jobs={jobs} candidate={user.role === 'candidate'} apply={apply} onGuide={careerHelp} />
           )}
-          {page === 'Workplace access' && <CommunityAccess notify={notify} />}
+          {page === 'Workplace access' && <CommunityAccess notify={notify} user={user} />}
 
           {page === 'My applications' && <ApplicationList apps={apps} />}
           {page === 'Resume Analyzer' && user.role === 'candidate' && <ResumeAnalyzer notify={notify} />}
